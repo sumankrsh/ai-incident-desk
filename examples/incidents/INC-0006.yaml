@@ -1,0 +1,51 @@
+# Synthetic example. Corvane Life and everyone named here are invented.
+id: INC-0006
+logged_by: Priya Raman
+incident:
+  title: Underwriting score used a superseded mortality table
+  system: Corvane Life underwriting score v4
+  category: wrong-decision
+  role: provider
+  high_risk: true
+  owner: Priya Raman
+  occurred_at: 2026-09-29T00:00Z
+  aware_at: 2026-10-02T09:00Z
+  member_states: [IE]
+  people_affected: 96
+  harms: [fundamental_rights]
+  causal_link: established
+  causal_link_at: 2026-10-02T15:00Z
+  description: For three days the score loaded the 2019 mortality table instead of the 2025 one, overpricing 96 applicants.
+  immediate_measures: Score rolled back to the previous release on 2 October 12:00.
+history:
+  - at: 2026-10-09T10:00Z
+    by: Priya Raman
+    report:
+      to: authority
+      kind: initial
+      recipient: Market surveillance authority (IE)
+      reference: MSA-IE-2026-0147
+  - at: 2026-10-10T09:00Z
+    by: Priya Raman
+    root_cause: The release pipeline read the table version from an environment variable that was not set in production.
+  - at: 2026-10-10T09:30Z
+    by: Priya Raman
+    action:
+      text: Pin reference-data versions in the model package and check them at start-up
+      owner: Dev Malhotra
+      due: 2026-10-24
+  - at: 2026-10-22T16:00Z
+    by: Dev Malhotra
+    action_done:
+      id: A1
+      effectiveness: Start-up check refused a test release with the wrong table on 22 October.
+  - at: 2026-10-27T11:00Z
+    by: Priya Raman
+    report:
+      to: authority
+      kind: complete
+      recipient: Market surveillance authority (IE)
+      reference: MSA-IE-2026-0147
+  - at: 2026-11-05T09:00Z
+    by: Tomas Keane
+    close: true

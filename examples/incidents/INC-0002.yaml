@@ -1,0 +1,40 @@
+# Synthetic example. Corvane Life, the vendor and everyone named here are invented.
+id: INC-0002
+logged_by: Marta Oliveira
+incident:
+  title: Vendor pricing engine applies smoker loading to non-smokers
+  system: Helixa health pricing engine (vendor)
+  category: wrong-decision
+  role: deployer
+  high_risk: true
+  owner: Marta Oliveira
+  occurred_at: 2026-11-17T00:00Z
+  aware_at: 2026-11-18T16:30Z
+  member_states: [NL, DE]
+  people_affected: 1260
+  harms: [fundamental_rights]
+  flags: [widespread_infringement]
+  causal_link: suspected
+  causal_link_at: 2026-11-18T16:30Z
+  description: >-
+    Health insurance quotes in the Netherlands and Germany carried a 40% smoker loading for
+    applicants who answered "never smoked". The vendor's 17 November model update is the
+    likely cause.
+  immediate_measures: Quoting paused in NL and DE from 18 November 17:15.
+history:
+  - at: 2026-11-18T19:10Z
+    by: Marta Oliveira
+    report:
+      to: provider
+      kind: initial
+      recipient: Helixa incident desk
+      reference: HLX-55821
+  - at: 2026-11-19T10:00Z
+    by: Marta Oliveira
+    note: Helixa confirms the update changed the smoking-status mapping. Fix expected 21 November.
+  - at: 2026-11-19T10:20Z
+    by: Marta Oliveira
+    action:
+      text: Re-quote all 1,260 affected applicants once the fixed engine is validated
+      owner: Jonas Weber
+      due: 2026-11-28

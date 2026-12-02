@@ -1,0 +1,27 @@
+# Synthetic example. Corvane Life and everyone named here are invented.
+id: INC-0004
+logged_by: Grace Ndlovu
+incident:
+  title: Broker assistant showed another customer's policy details
+  system: Broker answers assistant (retrieval)
+  category: data-leak
+  role: provider
+  high_risk: false
+  owner: Grace Ndlovu
+  occurred_at: 2026-11-15T15:20Z
+  aware_at: 2026-11-16T11:00Z
+  member_states: [IE]
+  people_affected: 3
+  flags: [personal_data_breach]
+  causal_link: established
+  description: >-
+    A broker asking about one client's policy was shown sums assured and dates of birth for
+    three other customers. The retrieval index ignored the broker's access filter.
+  immediate_measures: Assistant switched off for brokers on 16 November 11:30.
+history:
+  - at: 2026-11-16T15:00Z
+    by: Grace Ndlovu
+    root_cause: A re-index on 15 November dropped the broker_id metadata, so the access filter matched every chunk.
+  - at: 2026-11-17T10:00Z
+    by: Grace Ndlovu
+    note: Data protection officer reviewing whether the breach is likely to result in a risk to the three customers.

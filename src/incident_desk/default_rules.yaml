@@ -1,0 +1,100 @@
+# ai-incident-desk rules: how incidents are triaged and which reporting clocks start.
+#
+# Export a copy with `incident-desk rules --write rules.yaml`, edit it, and pass
+# `--rules rules.yaml` (or put rules.yaml in the desk folder). The legal text wins
+# over this file: check it against the EU AI Act, guidance from the Commission and
+# your market surveillance authority, and your own legal advice.
+
+name: EU AI Act serious incidents, with GDPR breach notice
+version: "2026.12"
+
+# Harms that make an incident "serious" (EU AI Act Article 3(49)). A person flags
+# them on the incident; the tool never infers them.
+serious_harms:
+  death: "Death of a person (Art. 3(49)(a))"
+  serious_health_harm: "Serious harm to a person's health (Art. 3(49)(a))"
+  critical_infrastructure: "Serious and irreversible disruption of the management or operation of critical infrastructure (Art. 3(49)(b))"
+  fundamental_rights: "Infringement of obligations under Union law intended to protect fundamental rights (Art. 3(49)(c))"
+  property_environment: "Serious harm to property or the environment (Art. 3(49)(d))"
+
+# Other flags a person can set on an incident.
+flags:
+  widespread_infringement: "Widespread infringement (Art. 3(61)), reported within 2 days under Art. 73(3)"
+  personal_data_breach: "Personal data breach (GDPR Art. 4(12))"
+
+categories: [wrong-decision, harmful-output, data-leak, outage, security, other]
+
+# First matching level wins.
+severity:
+  - level: S1
+    label: serious incident
+    when: {serious: true}
+  - level: S2
+    label: major
+    when:
+      any_of:
+        - {category_in: [data-leak, security]}
+        - {flags_any: [personal_data_breach, widespread_infringement]}
+        - {people_affected_at_least: 100}
+  - level: S3
+    label: minor
+    when: {}
+
+# A clock is "due soon" when less than this many hours are left.
+due_soon_hours: 48
+
+# Reporting clocks. A clock starts when its `when` matches. It is met by the first
+# report filed to `satisfied_by` (authority, provider or dpa). When several clocks
+# in the same group apply, the earliest deadline is binding and the others are
+# shown as superseded. Deadlines are counted in whole hours from the start time,
+# with no extension for weekends or public holidays.
+clocks:
+  - id: art73-15d
+    group: authority
+    label: Report to the market surveillance authority
+    basis: "EU AI Act Art. 73(2): not later than 15 days after becoming aware"
+    hours: 360
+    start: aware_at
+    satisfied_by: authority
+    when: {serious: true, high_risk: true, causal_link_not_in: [ruled-out]}
+
+  - id: art73-10d-death
+    group: authority
+    label: Report to the market surveillance authority (death)
+    basis: "EU AI Act Art. 73(4): not later than 10 days after a causal link is established or suspected"
+    hours: 240
+    start: causal_link_at_or_aware_at
+    satisfied_by: authority
+    when: {high_risk: true, harms_any: [death], causal_link_not_in: [ruled-out]}
+
+  - id: art73-2d
+    group: authority
+    label: Report to the market surveillance authority (critical infrastructure or widespread)
+    basis: "EU AI Act Art. 73(3): not later than 2 days after becoming aware"
+    hours: 48
+    start: aware_at
+    satisfied_by: authority
+    when:
+      high_risk: true
+      causal_link_not_in: [ruled-out]
+      any_of:
+        - {harms_any: [critical_infrastructure]}
+        - {flags_any: [widespread_infringement]}
+
+  - id: deployer-inform-provider
+    group: provider
+    label: Inform the provider (internal target for "immediately")
+    basis: "EU AI Act Art. 26(5): a deployer informs the provider immediately. 24 hours is this file's internal target, not a legal figure"
+    hours: 24
+    start: aware_at
+    satisfied_by: provider
+    when: {serious: true, high_risk: true, role: deployer}
+
+  - id: gdpr-33-72h
+    group: dpa
+    label: Notify the data protection authority
+    basis: "GDPR Art. 33(1): where feasible, not later than 72 hours after becoming aware, unless the breach is unlikely to result in a risk"
+    hours: 72
+    start: aware_at
+    satisfied_by: dpa
+    when: {flags_any: [personal_data_breach]}

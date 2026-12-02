@@ -1,0 +1,20 @@
+# Synthetic example. Corvane Life and everyone named here are invented.
+id: INC-0005
+logged_by: Ken Adeyemi
+incident:
+  title: Claims document reader down for six hours
+  system: Claims document reader
+  category: outage
+  role: provider
+  high_risk: false
+  owner: Ken Adeyemi
+  occurred_at: 2026-11-19T02:00Z
+  aware_at: 2026-11-19T06:45Z
+  people_affected: 0
+  causal_link: established
+  description: An expired certificate stopped the document reader; 180 claims waited for manual indexing.
+  immediate_measures: Certificate renewed at 08:05; backlog cleared by 12:00.
+history:
+  - at: 2026-11-19T13:00Z
+    by: Ken Adeyemi
+    root_cause: The certificate was renewed by hand last year and had no expiry alert.

@@ -1,0 +1,45 @@
+# Synthetic example. Corvane Life and everyone named here are invented.
+id: INC-0001
+logged_by: Priya Raman
+incident:
+  title: Underwriting score sends every applicant over 60 to decline
+  system: Corvane Life underwriting score v4
+  category: wrong-decision
+  role: provider
+  high_risk: true
+  owner: Priya Raman
+  occurred_at: 2026-11-03T00:00Z
+  aware_at: 2026-11-09T14:00Z
+  member_states: [IE]
+  people_affected: 412
+  harms: []
+  causal_link: unknown
+  description: >-
+    After the v4 release on 3 November, the score returned "refer to decline" for every life
+    application where the applicant was over 60, regardless of health answers. A broker
+    complained about three declines in one afternoon.
+  immediate_measures: >-
+    Over-60 applications routed to manual underwriting from 9 November 16:00. Declines issued
+    since 3 November held for re-review.
+history:
+  - at: 2026-11-09T17:30Z
+    by: Priya Raman
+    note: 412 applications affected since 3 November; 37 decline letters already sent.
+  - at: 2026-11-10T11:00Z
+    by: Tomas Keane
+    update:
+      harms: [fundamental_rights]
+      causal_link: established
+      causal_link_at: 2026-11-10T11:00Z
+  - at: 2026-11-10T11:30Z
+    by: Priya Raman
+    action:
+      text: Re-underwrite the 412 affected applications by hand and reissue decisions
+      owner: Aoife Brennan
+      due: 2026-11-21
+  - at: 2026-11-11T09:00Z
+    by: Priya Raman
+    action:
+      text: Add an age-band fairness test to the release gate for the underwriting score
+      owner: Dev Malhotra
+      due: 2026-12-05

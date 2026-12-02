@@ -1,0 +1,30 @@
+# Synthetic example. Corvane Life and everyone named here are invented.
+id: INC-0003
+logged_by: Sam Okafor
+incident:
+  title: Member chat assistant gave an unsafe medication dose
+  system: Ask Corvane member chat assistant
+  category: harmful-output
+  role: provider
+  high_risk: false
+  owner: Sam Okafor
+  occurred_at: 2026-11-14T21:40Z
+  aware_at: 2026-11-15T08:10Z
+  member_states: [IE]
+  people_affected: 1
+  harms: [serious_health_harm]
+  causal_link: suspected
+  description: >-
+    Asked about a child's paracetamol dose, the assistant answered with an adult dose. The
+    member's child was treated in hospital and discharged the same day.
+  immediate_measures: Medication questions now return a fixed message pointing to a pharmacist or doctor.
+history:
+  - at: 2026-11-15T12:00Z
+    by: Sam Okafor
+    note: Legal asked to confirm whether the assistant is in scope of any high-risk category. Classification review booked.
+  - at: 2026-11-16T09:00Z
+    by: Sam Okafor
+    action:
+      text: Block dosing answers in the assistant's output filter and add red-team tests for them
+      owner: Lina Duarte
+      due: 2026-11-27
